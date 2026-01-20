@@ -1,0 +1,198 @@
+/* --- GLOBAL RESET & THEME --- */
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  color: #333; /* Force dark text globally */
+  background-color: #f4f7f6; /* Light grey background */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* Center the app horizontally */
+}
+
+#root {
+  width: 100%;
+}
+
+/* --- MAIN CONTAINER --- */
+.container {
+  max-width: 800px;
+  margin: 40px auto; /* Center with top margin */
+  padding: 30px;
+  background-color: #ffffff; /* White Card for the main content */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* --- HEADER --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+  color: #2d3748;
+}
+
+.header input[type="date"] {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  color: #333;
+}
+
+/* --- SLOT LIST --- */
+.time-slot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.time-slot-row {
+  display: flex;
+  align-items: center;
+}
+
+.slot-time {
+  width: 110px;
+  font-weight: 600;
+  color: #555;
+  font-size: 15px;
+}
+
+.slot-status {
+  flex-grow: 1;
+  padding: 12px 20px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+  color: #a0aec0; /* Default "Available" text color */
+  display: flex;
+  align-items: center;
+}
+
+/* Available State */
+.status-AVAILABLE .slot-status {
+  border-left: 5px solid #48bb78; /* Green strip */
+}
+.status-AVAILABLE .slot-status:hover {
+  border-color: #48bb78;
+  color: #2f855a;
+  background-color: #f0fff4;
+}
+
+/* Booked State */
+.status-BOOKED .slot-status {
+  border-left: 5px solid #e53e3e; /* Red strip */
+  background-color: #f7fafc;
+  cursor: not-allowed;
+  color: #718096;
+}
+
+/* --- MODAL (The Fix for Invisible Text) --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6); /* Darker backdrop */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 400px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  color: #333; /* FORCE text color inside modal */
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #2d3748;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: left; /* Ensure labels align left */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 14px;
+}
+
+/* Fix Inputs */
+.form-group input[type="text"],
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  font-size: 16px;
+  color: #333 !important; /* Force text visible */
+  background-color: #fff !important; /* Force white background */
+  box-sizing: border-box; /* Fix width issues */
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #3182ce;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+}
+
+/* Buttons */
+.modal-actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 10px;
+  background-color: #edf2f7;
+  border: none;
+  border-radius: 6px;
+  color: #4a5568;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-confirm {
+  flex: 1;
+  padding: 10px;
+  background-color: #3182ce; /* Blue */
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-confirm:hover {
+  background-color: #2b6cb0;
+}
